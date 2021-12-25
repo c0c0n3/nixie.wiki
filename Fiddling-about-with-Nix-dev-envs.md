@@ -1,5 +1,3 @@
-Fiddling about with Nix dev envs
---------------------------------
 > Help wanted!
 
 Lots of times I need an isolated dev env with a bunch of libs and
