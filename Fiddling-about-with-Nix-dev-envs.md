@@ -1,3 +1,5 @@
+Fiddling about with Nix dev envs
+--------------------------------
 > Help wanted!
 
 Lots of times I need an isolated dev env with a bunch of libs and
@@ -59,7 +61,7 @@ $ nix shell .#combo
 bash-3.2$ hello -g howzit! | cowsay
 ```
 ```
- _________ 
+ _________
 < howzit! >
  --------- 
         \   ^__^
@@ -67,7 +69,6 @@ bash-3.2$ hello -g howzit! | cowsay
             (__)\       )\/\
                 ||----w |
                 ||     ||
-
 ```
 
 Notice you can accomplish pretty much the same without having to write
@@ -132,7 +133,7 @@ Here's what happens when trying to get a shell from the `hi` package.
 ```bash
 $ nix develop .#hi
 $ hello
-... command not found
+bash: hello: command not found
 ```
 
 Expected, since `nix develop` is only supposed to include `hi`'s deps
@@ -148,10 +149,10 @@ edit and build LaTeX docs. What happens with `nix shell`?
 ```bash
 $ nix shell .#hi
 
-$ hello
-Hello World!
+bash-3.2$ hello
+Hello, world!
 
-$ printenv
+bash-3.2$ printenv
 # ... basically Nix set up just the PATH and none of the other vars
 # Nix develop adds to the shell environment.
 ```
@@ -208,10 +209,10 @@ default package and ignoring `devShell`.
 $ nix shell
 
 bash-3.2$ hello
-Hello World!
+Hello, world!
 
 bash-3.2$ cowsay
-... command not found
+bash: cowsay: command not found
 ```
 
 Would it make any difference if we used a non-default dev shell with
@@ -242,7 +243,7 @@ And here's what I get
 ```bash
 $ nix shell .#hi
 bash-3.2$ hello -g howzit! | cowsay
-... cowsay: command not found
+bash: cowsay: command not found
 ```
 
 Not surprisingly, `nix shell` is picking up the `hi` package, not the
@@ -260,8 +261,8 @@ $ hello -g howzit! | cowsay
 * `nix shell` starts a clean shell with the package you specify or
   the default package if you don't specify one. It never looks at
   any dev shells you might have defined in your Flake.
-* Using `buildEnv` you can whip together a combo package `nix shell`
-  can digest.
+* Using [buildEnv][nix.buildEnv] you can whip together a combo package
+  `nix shell` can digest.
 * At the moment, that's my drop-in replacement for `nix-shell` + `mkShell`
   to build my own dev envs in Flakes land. Is this the proper way of
   doing it? Dunno.
@@ -280,6 +281,7 @@ $ hello -g howzit! | cowsay
 
 
 [flake.refs]: https://nixos.org/manual/nix/stable/command-ref/new-cli/nix3-flake.html#flake-references
+[nix.buildEnv]: https://nixos.org/manual/nixpkgs/stable/#sec-building-environment
 [reddit.nix-shells]: https://www.reddit.com/r/NixOS/comments/r15hx4/nix_shell_vs_nix_develop/
 [ysndr.nix-shells]: https://blog.ysndr.de/posts/guides/2021-12-01-nix-shells/
 [ysndr.nix-shells-sum-up]: https://blog.ysndr.de/posts/guides/2021-12-01-nix-shells/#summary-table
