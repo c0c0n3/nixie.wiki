@@ -45,8 +45,11 @@ extended TeX env including the `fontawesome` TeX package.
   inputs = {
     nixie.url = "github:c0c0n3/nixie/";
   };
-  outputs = { self, nixie }: {
-    defaultPackage.x86_64-darwin = nixie.pkgs.tex.mkEnv [ "fontawesome" ];
+  outputs = { self, nixie }:
+  let
+    sys = "x86_64-darwin";
+  in {
+    defaultPackage.${sys} = nixie.pkgs.${sys}.tex.mkEnv [ "fontawesome" ];
   };
 }
 ```
@@ -103,8 +106,11 @@ file with the content below.
     nixie.url = "github:c0c0n3/nixie/";
   };
 
-  outputs = { self, nixie }: {
-    defaultPackage.x86_64-darwin = nixie.pkgs.tex.mkPdfs {
+  outputs = { self, nixie }:
+  let
+    sys = "x86_64-darwin";
+  in {
+    defaultPackage.${sys} = nixie.pkgs.${sys}.tex.mkPdfs {
       srcDir = ./.;
       targetFiles = [ "hi.tex" "today.tex" ];
     };
@@ -140,7 +146,7 @@ $ lualatex hi.tex
 should get you a `hi.pdf` file in the current directory.
 
 
-### Building PDF from a remote repo
+### Building PDFs from a remote repo
 
 Nix lets you import a remote repo as a Flake input. So you could use
 `mkPdfs` to build PDFs from LaTeX sources in a remote repo. Let's see
@@ -172,10 +178,11 @@ as a source root. Here's a Flake to do that, save it in `flake.nix`.
     };
   };
 
-  outputs = { self, nixie, mtheme }: {
-    defaultPackage.x86_64-darwin = nixie.pkgs.tex.mkPdfs {
-      #            ^ replace w/ label for system you're buiding on
-
+  outputs = { self, nixie, mtheme }:
+  let
+    sys = "x86_64-darwin";  # replace w/ label for system you're building on
+  in {
+    defaultPackage.${sys} = nixie.pkgs.${sys}.tex.mkPdfs {
       srcDir = "${mtheme}/demo";
       targetFiles = [ "demo.tex" ];
 
